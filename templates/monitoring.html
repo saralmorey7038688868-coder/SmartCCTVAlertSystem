@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Monitoring</title>
+    <style>
+        body {
+            background: radial-gradient(circle at top, #020617, #000);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        h1 {
+            margin-top: 25px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .live-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 30px;
+            gap: 25px;
+        }
+
+        /* CAMERA FRAME (UNCHANGED LOOK) */
+        .camera-frame {
+            width: 480px;
+            height: 270px;
+            background: #000;
+            border-radius: 15px;
+            border: 2px solid rgba(56, 189, 248, 0.6);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+            overflow: hidden;
+        }
+
+        .camera-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* INFO CARDS */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.9);
+            padding: 18px 22px;
+            border-radius: 15px;
+            width: 220px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+            font-size: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+            color: #38bdf8;
+            font-size: 16px;
+        }
+
+        .alert {
+            color: #f87171;
+            font-weight: bold;
+            animation: pulse 1.2s infinite;
+        }
+
+        .safe {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .back-link {
+            margin-top: 10px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📹 Live CCTV Monitoring</h1>
+
+    <div class="live-container">
+
+        <!-- LIVE CAMERA FEED -->
+        <div class="camera-frame">
+            <img src="{{ url_for('video_feed') }}" class="camera-frame">
+        </div>
+
+        <!-- INFO CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>👥 Active Users</h3>
+                <p>{{ users|length }} people nearby</p>
+            </div>
+
+            <div class="card">
+                <h3>📍 Location</h3>
+                <p>{{ location }}</p>
+            </div>
+
+            <div class="card">
+                <h3>🚨 Emergency Alert</h3>
+                {% if alert %}
+                    <p class="alert">ALERT ACTIVE</p>
+                {% else %}
+                    <p class="safe">Area Safe</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <a href="/home" class="back-link">⬅ Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

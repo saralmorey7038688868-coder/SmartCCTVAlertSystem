@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard | Eye's On The City</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dark">
+
+<nav class="navbar">
+    <h2>📹 Eye's On The City</h2>
+    <div>
+        <a href="{{ url_for('home') }}" class="btn">Home</a>
+        <a href="{{ url_for('logout') }}" class="btn danger">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- REGISTER USER -->
+    <div class="box">
+        <h3>📱 Register User</h3>
+        <form method="POST" action="{{ url_for('dashboard') }}">
+            <input type="text"
+                   name="mobile"
+                   placeholder="Enter mobile number"
+                   pattern="[0-9]{10}"
+                   title="Enter 10 digit mobile number"
+                   required>
+            <button class="btn">Add User</button>
+        </form>
+    </div>
+
+    <!-- ACTIVE USERS -->
+    <div class="box">
+        <h3>👥 Active Users</h3>
+        <ul>
+            {% for user in users %}
+                <li>{{ user }}</li>
+            {% else %}
+                <li>No active users</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- LOCATION & ALERT -->
+    <div class="box">
+        <h3>📍 Location</h3>
+        <p>{{ location }}</p>
+
+        <a href="{{ url_for('manual_alert') }}"
+           class="btn danger"
+           onclick="return confirm('Send emergency alert to all users?')">
+            🚨 Send Emergency Alert
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

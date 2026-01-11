@@ -1,0 +1,95 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+
+    /* Background image */
+    background-image: url("/static/img/bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6); /* dark overlay */
+    z-index: -1;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: #000;
+}
+
+.btn {
+    background: #1e90ff;
+    padding: 10px 18px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn.big {
+    font-size: 18px;
+    padding: 15px 30px;
+}
+
+.btn.danger {
+    background: #e63946;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    width: 220px;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;   /* 👈 makes boxes vertical */
+    align-items: center;      /* centers boxes */
+    gap: 20px;                /* space between boxes */
+    margin-top: 60px;
+}
+
+.box {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+    width: 250px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #000;
+    width: 10px;
+}
